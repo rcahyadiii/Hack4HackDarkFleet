@@ -13,14 +13,8 @@ sectors.csv
 sample_submission.csv
 PROBLEM_STATEMENT.md
 starter_notebook.ipynb
-# keep only the leaderboard-scored submissions
-submission_v*.csv
-!submission_v5.csv
-!submission_v9.csv
-!submission_v14.csv
-!submission_v18.csv
-!submission_v31.csv
-!submission_v36.csv
-!submission_v43.csv
+# run outputs written to the repo root (curated copies live in submissions/ and results/)
+/submission_v*.csv
+/cv_log_v*.json
 __pycache__/
 .DS_Store

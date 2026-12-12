@@ -12,35 +12,45 @@ See [REPORT.md](REPORT.md) for the full write-up.
 
 ## Repository layout
 
-| File | Purpose |
-|---|---|
-| `darkfleet_features.py` | Core per-ship feature engineering (kinematics, gaps, spoofing, zones, licences, ports, encounters, registry) |
-| `build_features.py` | Builds `feat_as.parquet` (train) and `feat_bb.parquet` (test + unlabelled) |
-| `build_features_scaled.py` | Same for the Bay of Bengal with speeds rescaled to the Arabian Sea scale (`BB_SCALE=0.82`) |
-| `extra_feats.py`, `extra_feats2.py`, `extra_feats3.py` | Extra features: land/out-of-grid, speed bands, circling, survey-line geometry, zone distance, licence detail |
-| `pairs.py`, `pairs_wide.py` | Ships close together at the same time (encounters) within each sea |
-| `pipeline.py` | Shift handling, LightGBM CV, noisy-label weighting, partner stacking, gear-licence mismatch, pseudo-labels, bias tuning |
-| `blend.py` | Averages several pipeline runs and re-tunes per-class bias: `python blend.py OUT v1 v2 ...` |
-| `dark_fleet_round2.ipynb` | Executed notebook walking through EDA, shift analysis and results |
-| `adv*.py`, `bias_test.py`, `pairs_test.py`, `train_model.py`, `make_nb.py` | Analysis and helper scripts |
-| `cv_log_v*.json` | Cross-validation logs per run |
-| `submission_v*.csv` | The submissions that were scored on the leaderboard |
+```
+.
+├── README.md                 you are here
+├── REPORT.md                 technical write-up
+├── notebooks/
+│   └── dark_fleet_round2.ipynb   executed walkthrough: EDA, shift analysis, results
+├── src/                      the pipeline (run from the repo root)
+│   ├── darkfleet_features.py     core per-ship features
+│   ├── build_features.py         train / Bay of Bengal feature tables
+│   ├── build_features_scaled.py  same, Bay of Bengal speeds rescaled (BB_SCALE=0.82)
+│   ├── extra_feats.py            land / out-of-grid / reception
+│   ├── extra_feats2.py           speed bands, circling, regime switches, day vs night
+│   ├── extra_feats3.py           survey lines, zone distance, licence detail
+│   ├── pairs.py, pairs_wide.py   ships close together at the same time
+│   ├── pipeline.py               shift handling, LightGBM CV, stacking, pseudo-labels, bias tuning
+│   └── blend.py                  average runs, re-tune per-class bias, write a submission
+├── analysis/                 one-off experiments (adversarial validation, bias checks, notebook builder)
+├── submissions/              the 7 submissions scored on the leaderboard
+└── results/cv_logs/          cross-validation log of every run
+```
 
-## Reproducing the best submission (v31)
+Competition data files (`*_pings.parquet`, `train_labels.csv`, side tables) are not included. Put them in the repo root;
+generated files (feature caches, `oof_v*.npy`, new `submission_v*.csv`) are also written to the root and git-ignored.
 
-Put the competition data files in this folder, then:
+## Reproducing the best submission (v31, public 0.4078)
+
+From the repo root, with the data files in place:
 
 ```bash
 pip install lightgbm pandas pyarrow scikit-learn matplotlib
-python build_features.py          # ~5 min
-python extra_feats.py && python extra_feats2.py && python extra_feats3.py
-python pairs.py
-for s in 0 10 20; do NT=4 PSEUDO_T=0.65 PSEUDO_W=0.8 SEED_OFFSET=$s python pipeline.py $((28 + s / 10)); done
-python blend.py 31 28 29 30       # -> submission_v31.csv
+python src/build_features.py          # ~5 min
+python src/extra_feats.py && python src/extra_feats2.py && python src/extra_feats3.py
+python src/pairs.py
+for s in 0 10 20; do NT=4 PSEUDO_T=0.65 PSEUDO_W=0.8 SEED_OFFSET=$s python src/pipeline.py $((28 + s / 10)); done
+python src/blend.py 31 28 29 30       # -> submission_v31.csv
 ```
 
-`extra_feats2.py` puts Bay of Bengal speeds on the Arabian Sea scale (`sog / 0.82`) before computing speed bands; this is
-what separates v31 from v18.
+`src/extra_feats2.py` puts Bay of Bengal speeds on the Arabian Sea scale (`sog / 0.82`) before computing speed bands;
+that is what separates v31 from v18.
 
 ## Leaderboard history (public, ~30% of test)
 
