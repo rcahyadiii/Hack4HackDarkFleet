@@ -1,0 +1,26 @@
+# competition data (not redistributed) and large caches
+*.parquet
+*.npy
+*.log
+train_labels.csv
+vessels.csv
+registry_history.csv
+port_calls.csv
+licences.csv
+ports.csv
+protected_zones.csv
+sectors.csv
+sample_submission.csv
+PROBLEM_STATEMENT.md
+starter_notebook.ipynb
+# keep only the leaderboard-scored submissions
+submission_v*.csv
+!submission_v5.csv
+!submission_v9.csv
+!submission_v14.csv
+!submission_v18.csv
+!submission_v31.csv
+!submission_v36.csv
+!submission_v43.csv
+__pycache__/
+.DS_Store

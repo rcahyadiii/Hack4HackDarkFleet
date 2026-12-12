@@ -1,0 +1,51 @@
+{
+ "oof_blend_raw": 0.3656023426859443,
+ "oof_blend_bias": 0.38443801624902396,
+ "holdout_half_raw": 0.3566254644602208,
+ "holdout_half_bias_tuned_on_other_half": 0.3671566400700169,
+ "per_class": {
+  "at_anchor": 0.613,
+  "cargo_transit": 0.591,
+  "catch_transshipment": 0.312,
+  "drifting_breakdown": 0.275,
+  "fuel_transfer": 0.343,
+  "going_dark": 0.307,
+  "gps_spoofing": 0.331,
+  "identity_swap": 0.186,
+  "longlining": 0.276,
+  "mpa_fishing": 0.245,
+  "purse_seining": 0.754,
+  "rendezvous_wait": 0.392,
+  "rescue_assist": 0.319,
+  "research_survey": 0.18,
+  "sanctions_tanker": 0.335,
+  "tanker_transit": 0.521,
+  "trawling": 0.66,
+  "unlicensed_fishing": 0.28
+ },
+ "test_dist": {
+  "longlining": 2381,
+  "tanker_transit": 2130,
+  "cargo_transit": 2038,
+  "at_anchor": 1911,
+  "purse_seining": 1575,
+  "trawling": 1509,
+  "research_survey": 850,
+  "rendezvous_wait": 737,
+  "mpa_fishing": 343,
+  "catch_transshipment": 304,
+  "drifting_breakdown": 280,
+  "unlicensed_fishing": 268,
+  "going_dark": 254,
+  "sanctions_tanker": 124,
+  "fuel_transfer": 91,
+  "gps_spoofing": 89,
+  "rescue_assist": 82,
+  "identity_swap": 34
+ },
+ "blend": [
+  "15",
+  "16",
+  "17"
+ ]
+}
